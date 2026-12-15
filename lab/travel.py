@@ -40,8 +40,14 @@ def compute_budget_summary(items: List[Dict[str, Any]], budget_limit_yen: int) -
         cost = int(cost)
         if cost < 0:
             raise ValueError(f"Item {i}: cost_yen cannot be negative.")
+ 
+        is_estimate_value = item.get("is_estimate", False)
+        
+        if isinstance(is_estimate_value, str):
+            is_estimate = is_estimate_value.lower().strip() == "true"
+        else: 
+            is_estimate = bool(is_estimate_value)
 
-        is_estimate = bool(item.get("is_estimate", False))
         if is_estimate:
             estimated_total += cost
         else:
